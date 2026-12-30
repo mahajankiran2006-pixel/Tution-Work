@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data-Time</title>
+    <style>
+
+    </style>
+</head>
+<body>
+    <p id="time"></p>
+    <button id="btn" type="button">Click</button>
+    
+    <script>
+       
+       
+         const timeDisplay = document.getElementById("time");
+        const changeButton = document.getElementById("btn");
+
+        changeButton.addEventListener("click", function(){
+            timeDisplay.innerText = getDateTime();
+        });   
+
+        function getDateTime() {
+            const now = new Date();
+
+            const getDate = now.toLocaleDateString();
+            const getTime = now.toLocaleTimeString();
+
+            return `${getDate} ${getTime}`;
+        }
+
+
+    </script>
+</body>
+</html>

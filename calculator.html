@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+
+<body>
+    <div class="calc">
+        <div class="display">0</div>
+        <div class="buttons">
+            <div class="row">
+                <button class="number">7</button>
+                <button class="number">8</button>
+                <button class="number">9</button>
+                <button class="operator">/</button>
+            </div>
+            <div class="row">
+                <button class="number">4</button>
+                <button class="number">5</button>
+                <button class="number">6</button>
+                <button class="operator">*</button>
+            </div>
+            <div class="row">
+                <button class="number">1</button>
+                <button class="number">2</button>
+                <button class="number">3</button>
+                <button class="operator">-</button>
+            </div>
+            <div class="row">
+                <button class="number">0</button>
+                <button id="clear">C</button>
+                <button id="equal">=</button>
+                <button class="operator">+</button>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+<script>
+    const display = document.getElementsByClassName("display")[0];
+    const numbers = document.querySelectorAll(".number");
+    const operators = document.querySelectorAll(".operator");
+
+    const clear = document.getElementById("clear");
+    const equal = document.getElementById("equal");
+
+    let firstNumber = "";
+    let operator = "";
+    let secondNumber = "";
+
+    //number
+    numbers.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+            if (operator === "") {
+                firstNumber += button.innerText;
+                display.innerText = firstNumber;
+
+            } else {
+                secondNumber += button.innerText;
+                display.innerText = secondNumber;
+            }
+        });
+    });
+
+    //operators
+    operators.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+            operator = button.innerText;
+        });
+    });
+
+    //equal
+    equal.addEventListener("click", function () {
+        let num1 = Number(firstNumber);
+        let num2 = Number(secondNumber);
+
+        let result;
+
+        if (operator === "+") {
+            result = num1 + num2;
+        } else if (operator === "-") {
+            result = num1 - num2;
+        } else if (operator === "*") {
+            result = num1 * num2;
+        } else if (operator === "/") {
+            result = num1 / num2;
+        }
+
+        display.innerText = result;
+
+    })
+
+    clear.addEventListener("click", function () {
+        firstNumber = "";
+        secondNumber = "";
+        operator = "";
+
+        display.innerText = "0";
+    });
+</script>
+
+</html>

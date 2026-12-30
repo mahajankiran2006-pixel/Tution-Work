@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background-Changer</title>
+    <style>
+        .box {
+            height: 350px;
+            width: 350px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box"></div>
+    <button id="btn" type="button">Color</button>
+
+    <script>
+        const colorBtn = document.getElementById("btn");
+        const randomColorDiv = document.getElementsByClassName("box")[0];
+
+        function randomColor() {
+            let color = Math.floor(Math.random() * 16777216)
+                .toString(16).padStart(6, "0");
+
+            return "#" + color;
+        }
+        let colorCode = randomColor();
+
+        function applyColorClick() {
+            randomColorDiv.style.backgroundColor = randomColor();
+        }
+
+        document.getElementById("colorBtn").textContent = randomColor;
+
+        colorBtn.addEventListener("click", applyColorClick);
+    </script>
+</body>
+
+</html>

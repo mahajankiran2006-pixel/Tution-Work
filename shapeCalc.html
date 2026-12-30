@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shape Calculator</title>
+</head>
+
+<body>
+
+    <select name="shapes" id="shapes">
+        <option value="select">select</option>
+        <option value="ractangle">ractangle</option>
+        <option value="circle">circle</option>
+        <option value="triangle">triangle</option>
+        <option value="square">square</option>
+    </select><br><br>
+    <input type="text" name="number" id="value1" placeholder="value"><br><br>
+    <input type="text" name="number" id="value2" placeholder="value"><br><br>
+    <button type="button" id="btn">Ans</button>
+
+    <p id="answer">0</p>
+
+
+    <script>
+        const ansButton = document.getElementById("btn");
+        const resultText = document.getElementById("answer");
+        const value1 = document.getElementById("value1");
+        const value2 = document.getElementById("value2");
+        const shape = document.getElementById("shapes");
+
+        ansButton.addEventListener("click", function shapeCount() {
+            let area;
+            if (shape.value === "square") {
+                area = (Number(value1.value) * 4);
+            }
+            else if (shape.value === "circle") {
+                area = Math.PI * Number(value1.value) * Number(value2.value);
+            }
+            else if (shape.value === "ractangle") {
+                area = Number(value1.value) * Number(value2.value);
+            }
+            else if (shape.value === "triangle") {
+                area = 0.5 * Number(value1.value) * Number(value2.value)
+            }
+
+            resultText.innerText = area;
+
+        });
+
+
+
+
+    </script>
+</body>
+
+</html>

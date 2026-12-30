@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-Monsoon-Task</title>
+    <script src="pre-monsoon.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.1/css/bootstrap.min.css"
+        integrity="sha512-Ez0cGzNzHR1tYAv56860NLspgUGuQw16GiOOp/I2LuTmpSK9xDXlgJz3XN4cnpXWDmkNBKXR/VDMTCnAaEooxA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- Lights-Off  -->
+    <section> 
+        <div class="container my-2 box">
+            <h2>Lights-Off</h2>
+            <div class="img">
+                <img class="d-none" id="imgOff" src="lightimg.jpg" alt="Lights-On">
+                <img id="imgOn" src="lightoff.jpg" alt="Lights-Off">
+            </div>
+            <div class="container">
+                <button id="btn" type="button">Click</button>
+            </div>
+        </div>
+    </section>
+
+ 
+</body>
+<script>
+    const onImg = document.getElementById("imgOn");
+    const offImg = document.getElementById("imgOff");
+    const btnSwitch = document.getElementById("btn");
+
+    btnSwitch.addEventListener("click", () => {
+        offImg.classList.toggle("d-none");
+        onImg.classList.toggle("d-none");
+        btnSwitch.textContent = onImg.classList.contains("d-none") ? "Lights On" : "Lights Off";
+    });
+
+
+  
+    
+</script>
+
+</html>
