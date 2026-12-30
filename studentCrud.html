@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Crud</title>
+</head>
+
+<body>
+    <div>
+        <h2>Student Form</h2>
+        <form id="studentForm" action="">
+            <input type="hidden" name="studentEditId">
+            <input type="text" name="name" placeholder="name"><br><br>
+            <input type="number" name="age" placeholder="age"><br><br>
+            <input type="tel" name="phone" placeholder="phone"><br><br>
+            <select name="course">
+                <option value="">--course--</option>
+                <option value="MERN">MERN</option>
+                <option value="DSA/Java">DSA/Java</option>
+            </select>
+            <br><br>
+            <!-- <label>
+                <input type="radio" name="gender" value="male" />
+                Male
+            </label>
+            <label>
+                <input type="radio" name="gender" value="female" />
+                Female
+            </label>
+            <label>
+                <input type="radio" name="gender" value="other" />
+                Other
+            </label><br><br> -->
+            <button type="submit">Add</button>
+        </form>
+    </div>
+    <div>
+        <h2>Students List</h2>
+        <table id="studentList" border="1">
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>name</th>
+                    <th>age</th>
+                    <th>phone</th>
+                    <th>course</th>
+                    <!-- <th>gender</th> -->
+                    <th>action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+
+
+
+
+
+    <script>
+        let Students = JSON.parse(localStorage.getItem('_students') || "[]");
+        const studentFormEle = document.getElementById("studentForm");
+        const studentListEle = document.getElementById("studentList");
+
+        window.addEventListener("load", () => showStudents(Students));
+
+        //submit form
+        studentFormEle.addEventListener("submit", (e) => manageStudent(e));
+        const rules = {
+            name: {
+                required: {
+                    value: true,
+                    message: "Name Is Required"
+                },
+                minLength: {
+                    value: 2,
+                    message: "Name Must have More than 2 Char"
+                },
+                maxLength: {
+                    value: 70,
+                    message: "Name Must have Less than 70 Char"
+                }
+            },
+
+            age: {
+                required: {
+                    value: Number(true),
+                    message: "age is Required"
+                },
+                min: {
+                    value: 18,
+                    message: "age must have value more than 18"
+                },
+                max: {
+                    value: 100,
+                    message: "age must have value less than 18"
+                }
+            },
+
+            phone: {
+                required: {
+                    value: true,
+                    message: "Phone number is required"
+                },
+                pattern: {
+                    value: /^[6-9]\d{9}$/, // Validates a standard 10-digit Indian mobile number
+                    message: "Enter a valid 10-digit mobile number"
+                }
+            },
+            course: {
+                required: {
+                    value: true,
+                    message: "Please select a course"
+                }
+            }
+        };
+
+        function manageStudent(e) {
+            e.preventDefault();
+
+            const isValid = validateForm();
+
+            if (!isValid) return alert("Not Valid Form");
+
+            const data = Object.fromEntries(new FormData(studentFormEle));
+            if (data?.studentEditId) {
+                const updateStudent = Students.map((s) => {
+                    if (s.id === data.studentEditId) {
+                        delete data.studentEditId;
+                        return {
+                            ...s,
+                            ...data, 
+                            updatedAt: new Date().toLocaleString()
+                        }
+                    } else {
+                        return s;
+                    }
+                    Students = updateStudent;
+                });
+            } else {
+                // create data
+                delete data.studentEditId;
+                const Payload = {
+                    ...data,
+                    id: crypto.randomUUID(),
+                    createdAt: new Date().toLocaleDateString(),
+                    updatedAt: new Date().toLocaleDateString()
+                }
+                // store new data
+                Students.push(Payload);
+            }
+
+            //process finish
+            studentFormEle.reset();
+
+            // send to show
+            showStudents(Students);
+        }
+
+        function validateForm(data) {
+            let isFormValid = true;
+
+            const formField = document.querySelectorAll("#studentForm [name]:not([type = 'hidden'])");
+
+            formField.forEach((field) => {
+                const { success, message } = validateField(field);
+
+                if (!success) return isFormValid = false;
+                
+                console.log(success, message);
+            });
+
+            return isFormValid;
+        }
+
+        function validateField(field) {
+            const name = field.getAttribute("name");
+            const value = field.value;
+            const rule = rules[name];
+
+            if (!name || !rule) return;
+
+            if (rule.required.value && value === "") return { success: false, message: rule.required.message };
+            // if(rule.minLength.value && value.length < rule.minLength.value) return {success: false, message: rule.minLength.message};
+            // if(rule.maxLength.value && value.length > rule.maxLength.value) return {success: false, message: rule.maxLength.message}; 
+
+            return { success: true, message: "success" };
+        }
+
+        function showStudents(Students) {
+            if (!Students || !Array.isArray(Students)) return;
+
+            localStorage.setItem("_students", JSON.stringify(Students));
+
+            let html = "";
+
+            Students.forEach((student) => {
+                html += `<tr>
+                    <td>${student.id}</td>
+                    <td>${student.name}</td>
+                    <td>${student.age}</td>
+                    <td>${student.phone}</td>
+                    <td>${student.course}</td>
+                    <td>
+                        <button type="button" onclick="deleteStudent('${student.id}')">D</button>
+                        <button type="button" onclick="updateStudent('${student.id}')">U</button>
+                    </td>
+                </tr>`
+            });
+            studentListEle.getElementsByTagName("tbody")[0].innerHTML = html;
+        }
+
+        function deleteStudent(id) {
+            const studentIndex = Students.findIndex((s) => s.id === id);
+            if(studentIndex === -1) return alert("student index not found");
+
+            Students.splice(studentIndex, 1);
+
+            showStudents(Students);
+        }
+
+        function updateStudent(id) {
+            const student = Students.find((s) => s.id === id);
+
+            if(!student) return alert("student not found to update");
+            
+            
+            studentFormEle.elements["studentEditId"].value = student.id;
+            studentFormEle.elements["name"].value = student.name;
+            studentFormEle.elements["age"].value = student.age;
+            studentFormEle.elements["phone"].value = student.phone;
+            studentFormEle.elements["course"].value = student.course;
+            
+        }
+    </script>
+</body>
+
+</html>
