@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Form Using CRUD</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        #studentForm {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <form id="studentForm" action="#">
+        <h2>Student Form</h2>
+
+        <label for="">Name
+            <input type="text" name="name" id="name">
+        </label><br>
+        <label for="">age
+            <input type="number" name="age" id="age">
+        </label><br>
+        <label for="">Mobile number
+            <input type="tel" name="mobile" id="mobile">
+        </label><br>
+        <button type="submit">Submit</button>
+    </form>
+    <h2>Students List</h2>
+    <table id="studentList" border="1">
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>age</th>
+                <th>Mobile</th>
+                <th>action</th>
+            </tr>
+        </thead>
+        <tbody>
+
+
+        </tbody>
+
+
+
+        <script>
+            const students = [];
+            const studentFormEle = document.getElementById("studentForm");
+            const studentListEle = document.getElementById("studentList");
+
+            studentFormEle.addEventListener("submit", (e) => createStudent(e))
+
+            function createStudent(e) {
+                e.preventDefault();
+
+                const data = Object.fromEntries(new FormData(studentFormEle));
+                const isValid = Object.values(data).includes("");
+
+                // if(isValid) return alert("data is missing...");
+
+                const payload = {
+                    ...data,
+                    id: crypto.randomUUID(),
+                    createdAt: new Date().toLocaleString(),
+                    updatedAt: new Date().toLocaleString()
+                }
+
+                //new payload data adding
+                students.push(payload);
+
+                studentFormEle.reset();
+
+                showStudents(students);
+            }
+
+
+            function showStudents(students = []) {
+
+                if (!students || !Array.isArray(students)) return;
+
+                let html = "";
+
+                students.forEach((student) => {
+                    html += `<tr>
+                <td>${student.id}</td>
+                <td>${student.name}</td>
+                <td>${student.age}</td>
+                <td>${student.mobile}</td>
+                <td>
+                    <button>Delete</button>
+                    <button>Update</button>
+                </td>
+            </tr>`
+                });
+
+                studentListEle.getElementsByTagName("tbody")[0].innerHTML = html;
+
+            }
+        </script>
+</body>
+
+</html>
